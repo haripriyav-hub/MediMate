@@ -1,0 +1,22 @@
+# Render Blueprint — Dashboard → New → Blueprint → pick this repo.
+# Values marked sync: false are entered in the Render dashboard (never committed).
+services:
+  - type: web
+    name: medimate
+    runtime: docker
+    plan: free
+    region: singapore
+    healthCheckPath: /
+    envVars:
+      - key: SPRING_DATASOURCE_URL
+        sync: false
+      - key: SPRING_DATASOURCE_USERNAME
+        sync: false
+      - key: SPRING_DATASOURCE_PASSWORD
+        sync: false
+      - key: JWT_SECRET
+        sync: false
+      - key: FIREBASE_CONFIG_PATH
+        value: /etc/secrets/firebase-service-account.json
+      - key: TZ
+        value: Asia/Kolkata

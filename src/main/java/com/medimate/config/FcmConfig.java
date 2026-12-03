@@ -9,6 +9,8 @@ import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Configuration;
 import java.io.InputStream;
+import java.nio.file.Files;
+import java.nio.file.Path;
 
 @Configuration
 public class FcmConfig {
@@ -21,10 +23,14 @@ public class FcmConfig {
     public void init() {
         try {
             if (FirebaseApp.getApps().isEmpty()) {
-                InputStream stream = getClass().getClassLoader().getResourceAsStream(configPath);
+                // A file on disk (e.g. a Render secret file at /etc/secrets/...) wins over the classpath copy
+                Path file = Path.of(configPath);
+                InputStream stream = Files.isRegularFile(file)
+                        ? Files.newInputStream(file)
+                        : getClass().getClassLoader().getResourceAsStream(configPath);
                 if (stream == null) {
-                    log.warn("firebase-service-account.json not found — FCM push disabled. " +
-                             "Place it in src/main/resources/ to enable notifications.");
+                    log.warn("Firebase service account not found at '{}' — FCM push disabled. " +
+                             "Place it in src/main/resources/ or set FIREBASE_CONFIG_PATH to its file path.", configPath);
                     return;
                 }
                 FirebaseOptions options = FirebaseOptions.builder()

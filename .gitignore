@@ -1,0 +1,11 @@
+target/
+*.class
+*.jar
+*.war
+.idea/
+*.iml
+firebase-service-account.json
+application-local.properties
+*.log
+.env
+.fuse_hidden*

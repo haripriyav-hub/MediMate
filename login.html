@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>MediMate — Login</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'DM Sans', system-ui, sans-serif;
+    min-height: 100vh;
+    background: linear-gradient(160deg, #fce7f3 0%, #ede9fe 35%, #dbeafe 70%, #d1fae5 100%);
+    display: flex; align-items: center; justify-content: center;
+  }
+  @keyframes shimmer { 0%{background-position:0% 50%;} 50%{background-position:100% 50%;} 100%{background-position:0% 50%;} }
+  .rainbow-text {
+    background: linear-gradient(135deg, #f472b6, #a78bfa, #60a5fa, #34d399, #fbbf24, #f472b6);
+    background-size: 300% 300%;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    animation: shimmer 4s ease infinite;
+  }
+  .container { width: 390px; min-height: 844px; position: relative; display: flex; flex-direction: column; padding: 0 24px 32px; }
+  .rainbow-bar { position: fixed; top: 0; left: 0; right: 0; height: 4px; background: linear-gradient(90deg, #f472b6, #a78bfa, #60a5fa, #34d399, #fbbf24, #f472b6); background-size: 200%; animation: shimmer 3s ease infinite; z-index: 100; }
+  .glass-card { background: rgba(255,255,255,0.65); backdrop-filter: blur(24px) saturate(200%); -webkit-backdrop-filter: blur(24px) saturate(200%); border: 1.5px solid rgba(255,255,255,0.88); border-radius: 28px; box-shadow: 0 20px 60px rgba(120,80,220,0.13), 0 8px 24px rgba(80,120,255,0.08), inset 0 1.5px 0 rgba(255,255,255,0.95); }
+  .glass-field { background: rgba(255,255,255,0.72); border: 1.5px solid rgba(200,190,240,0.45); border-radius: 16px; padding: 15px 16px 15px 44px; font-size: 15px; font-family: 'DM Sans', sans-serif; color: #1e1b4b; width: 100%; outline: none; transition: border-color 0.2s, box-shadow 0.2s; box-shadow: 0 2px 8px rgba(120,80,220,0.06), inset 0 1px 0 rgba(255,255,255,0.9); }
+  .glass-field:focus { border-color: rgba(167,139,250,0.7); box-shadow: 0 0 0 3px rgba(167,139,250,0.15), 0 2px 8px rgba(120,80,220,0.08); }
+  .glass-field::placeholder { color: #c4b5d4; }
+  .field-label { font-size: 12px; font-weight: 700; color: #6b7280; margin-bottom: 7px; letter-spacing: 0.05em; text-transform: uppercase; }
+  .field-wrap { position: relative; }
+  .field-icon { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); pointer-events: none; }
+  .chip { display: flex; align-items: center; gap: 10px; padding: 10px 14px; background: rgba(255,255,255,0.42); border-radius: 14px; border: 1px solid rgba(255,255,255,0.7); margin-bottom: 10px; }
+  .chip-icon { width: 28px; height: 28px; border-radius: 8px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  .btn-primary { width: 100%; padding: 16px; border-radius: 18px; border: none; background: linear-gradient(135deg, #a78bfa, #818cf8, #60a5fa); color: white; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 16px; font-weight: 800; cursor: pointer; box-shadow: 0 8px 28px rgba(129,140,248,0.42), 0 2px 8px rgba(96,165,250,0.2); letter-spacing: 0.01em; margin-top: 4px; }
+</style>
+</head>
+<body>
+<div class="rainbow-bar"></div>
+<div class="container">
+  <div style="padding-top:64px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:16px;">
+    <div style="width:72px;height:72px;border-radius:22px;background:linear-gradient(135deg,#a78bfa,#60a5fa);box-shadow:0 8px 28px rgba(167,139,250,0.45);display:flex;align-items:center;justify-content:center;">
+      <svg width="38" height="38" viewBox="0 0 48 48" fill="none"><rect x="4" y="18" width="40" height="12" rx="6" fill="rgba(255,255,255,0.22)" stroke="rgba(255,255,255,0.8)" stroke-width="2"/><rect x="4" y="18" width="20" height="12" rx="6" fill="rgba(255,255,255,0.55)"/><line x1="24" y1="18" x2="24" y2="30" stroke="rgba(255,255,255,0.6)" stroke-width="1.5"/><circle cx="36" cy="24" r="3" fill="rgba(255,255,255,0.75)"/></svg>
+    </div>
+    <div style="font-family:'Plus Jakarta Sans',sans-serif;font-size:32px;font-weight:900;" class="rainbow-text">MediMate</div>
+    <div>
+      <div style="font-family:'Plus Jakarta Sans',sans-serif;font-size:20px;font-weight:800;color:#1e1b4b;">Welcome! 👋</div>
+      <div style="font-size:13px;color:#64748b;margin-top:6px;line-height:1.55;">Let's get you set up for smart medicine reminders.</div>
+    </div>
+  </div>
+  <div class="glass-card" style="margin-top:28px;padding:26px 22px;display:flex;flex-direction:column;gap:18px;">
+    <div>
+      <div class="field-label">Your Name</div>
+      <div class="field-wrap">
+        <div class="field-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="8" r="4" stroke="#a78bfa" stroke-width="2"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7" stroke="#a78bfa" stroke-width="2" stroke-linecap="round"/></svg></div>
+        <input class="glass-field" type="text" placeholder="e.g. Ramesh Kumar" id="name">
+      </div>
+    </div>
+    <div>
+      <div class="field-label">Age</div>
+      <div class="field-wrap">
+        <div class="field-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><rect x="3" y="4" width="18" height="18" rx="3" stroke="#60a5fa" stroke-width="2"/><path d="M3 9h18" stroke="#60a5fa" stroke-width="2"/><path d="M8 2v3M16 2v3" stroke="#60a5fa" stroke-width="2" stroke-linecap="round"/></svg></div>
+        <input class="glass-field" type="number" min="1" max="120" placeholder="e.g. 65" id="age">
+      </div>
+      <div style="font-size:11px;color:#c4b5d4;margin-top:6px;padding-left:2px;">Used to personalise your reminder schedule</div>
+    </div>
+    <button class="btn-primary" onclick="handleLogin()">Get Started →</button>
+  </div>
+  <div style="margin-top:20px;">
+    <div class="chip"><div class="chip-icon" style="background:linear-gradient(135deg,#bbf7d0,#6ee7b7);"><svg width="13" height="13" viewBox="0 0 24 24" fill="none"><path d="M9 12l2 2 4-4" stroke="#047857" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span style="font-size:12px;color:#374151;font-weight:500;">Real-time push notifications via FCM</span></div>
+    <div class="chip"><div class="chip-icon" style="background:linear-gradient(135deg,#bfdbfe,#93c5fd);"><svg width="13" height="13" viewBox="0 0 24 24" fill="none"><path d="M9 12l2 2 4-4" stroke="#1d4ed8" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span style="font-size:12px;color:#374151;font-weight:500;">Track dosage history &amp; adherence</span></div>
+    <div class="chip"><div class="chip-icon" style="background:linear-gradient(135deg,#fde68a,#fbbf24);"><svg width="13" height="13" viewBox="0 0 24 24" fill="none"><path d="M9 12l2 2 4-4" stroke="#92400e" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span style="font-size:12px;color:#374151;font-weight:500;">Manage multiple medicines easily</span></div>
+  </div>
+</div>
+<!-- handleLogin() provided by /js/auth.js -->
+<script src="/js/auth.js"></script>
+</body>
+</html>

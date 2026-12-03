@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>MediMate — History</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="rainbow-bar"></div>
+<div class="page">
+  <div id="app-nav"></div>
+
+  <div class="page-head">
+    <div>
+      <div class="page-title">Reminder History</div>
+      <div class="page-sub" id="summary">Loading…</div>
+    </div>
+  </div>
+
+  <div class="glass-card table-wrap">
+    <table>
+      <thead><tr><th>Medicine</th><th>Scheduled</th><th>Sent at</th><th>Channel</th><th>Status</th></tr></thead>
+      <tbody id="log-rows"><tr><td colspan="5" class="muted">Loading…</td></tr></tbody>
+    </table>
+  </div>
+</div>
+
+<script src="js/auth.js"></script>
+<script src="js/firebase.js"></script>
+<script src="js/nav.js"></script>
+<script>
+requireAuth();
+
+(async () => {
+  const rows = document.getElementById('log-rows');
+  const summary = document.getElementById('summary');
+  const res = await apiFetch('/api/logs');
+  if (!res.success) {
+    summary.textContent = '';
+    rows.innerHTML = `<tr><td colspan="5" class="muted">⚠ ${escapeHtml(res.message || 'Could not load history')}</td></tr>`;
+    return;
+  }
+  const logs = res.data || [];
+  const sent = logs.filter(l => l.status === 'SENT').length;
+  summary.textContent = logs.length ? `${logs.length} reminders · ${sent} sent · ${logs.length - sent} failed` : '';
+  if (!logs.length) {
+    rows.innerHTML = '<tr><td colspan="5" class="muted">No reminders have been sent yet. They will appear here once a scheduled time passes.</td></tr>';
+    return;
+  }
+  rows.innerHTML = logs.map(l => `<tr>
+    <td><b>${escapeHtml(l.medicineName)}</b>${l.dosage ? ' <span class="muted">' + escapeHtml(l.dosage) + '</span>' : ''}</td>
+    <td>${escapeHtml(l.reminderTime)}</td>
+    <td>${new Date(l.sentAt).toLocaleString()}</td>
+    <td>${escapeHtml(l.channel || '')}</td>
+    <td><span class="chip ${l.status === 'SENT' ? 'chip-ok' : 'chip-bad'}" title="${escapeHtml(l.errorMessage || '')}">${l.status}</span></td>
+  </tr>`).join('');
+})();
+</script>
+</body>
+</html>

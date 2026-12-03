@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>MediMate — My Medicines</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="rainbow-bar"></div>
+<div class="page">
+  <div id="app-nav"></div>
+
+  <div class="page-head">
+    <div>
+      <div class="page-title">My Medicines</div>
+      <div class="page-sub" id="count-line">Loading…</div>
+    </div>
+    <a class="btn" href="medicine.html">+ Add Medicine</a>
+  </div>
+
+  <div class="glass-card">
+    <div class="list" id="med-list"><div class="muted">Loading…</div></div>
+  </div>
+</div>
+
+<script src="js/auth.js"></script>
+<script src="js/firebase.js"></script>
+<script src="js/nav.js"></script>
+<script src="js/medicines.js"></script>
+<script>
+function fmtTime(t) {
+  const [h, m] = t.split(':').map(Number);
+  return ((h % 12) || 12) + ':' + String(m).padStart(2, '0') + ' ' + (h < 12 ? 'AM' : 'PM');
+}
+
+(async () => {
+  const list = document.getElementById('med-list');
+  const countLine = document.getElementById('count-line');
+  let meds;
+  try {
+    meds = await loadMedicines();
+  } catch (e) {
+    countLine.textContent = '';
+    list.innerHTML = '<div class="muted">⚠ ' + escapeHtml(e.message) + '</div>';
+    return;
+  }
+  countLine.textContent = meds.length + ' medicine' + (meds.length === 1 ? '' : 's');
+  if (!meds.length) {
+    list.innerHTML = '<div class="muted">No medicines yet. <a href="medicine.html" style="color:#7c3aed;font-weight:600;">Add your first one →</a></div>';
+    return;
+  }
+  list.innerHTML = meds.map(m => {
+    const dates = [m.startDate && 'from ' + m.startDate, m.endDate && 'until ' + m.endDate].filter(Boolean).join(' ');
+    const times = (m.reminderTimes || []).slice().sort().map(t => `<span class="chip">⏰ ${fmtTime(t)}</span>`).join('');
+    return `<div class="row">
+      <div class="row-main">
+        <div class="row-title">${escapeHtml(m.name)}</div>
+        <div class="muted" style="margin-top:2px;">${[m.dosage, m.frequency].filter(Boolean).map(escapeHtml).join(' · ')}${dates ? ' · ' + dates : ''}</div>
+        ${m.notes ? `<div class="muted" style="margin-top:4px;color:#64748b;">${escapeHtml(m.notes)}</div>` : ''}
+        <div style="margin-top:6px;">${times || '<span class="muted">No reminder times</span>'}</div>
+      </div>
+      <button class="btn btn-danger" onclick="deleteMedicine(${m.id})">Delete</button>
+    </div>`;
+  }).join('');
+})();
+</script>
+</body>
+</html>

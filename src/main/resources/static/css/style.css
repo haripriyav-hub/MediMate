@@ -1,0 +1,30 @@
+/* Shared styles for My Medicines, History and Profile pages (matches dashboard look) */
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'DM Sans',system-ui,sans-serif;min-height:100vh;color:#1e1b4b;background:linear-gradient(135deg,#fce7f3 0%,#ede9fe 25%,#dbeafe 50%,#d1fae5 75%,#fef3c7 100%);}
+@keyframes shimmer{0%{background-position:0% 50%;}50%{background-position:100% 50%;}100%{background-position:0% 50%;}}
+.rainbow-bar{position:fixed;top:0;left:0;right:0;height:4px;background:linear-gradient(90deg,#f472b6,#a78bfa,#60a5fa,#34d399,#fbbf24,#f472b6);background-size:200%;animation:shimmer 3s ease infinite;z-index:100;}
+.page{max-width:1000px;margin:0 auto;padding:32px;display:flex;flex-direction:column;gap:20px;}
+@media(max-width:600px){.page{padding:20px 16px;}}
+.page-head{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;}
+.page-title{font-family:'Plus Jakarta Sans',sans-serif;font-size:26px;font-weight:800;}
+.page-sub{font-size:13px;color:#94a3b8;margin-top:3px;}
+.glass-card{background:rgba(255,255,255,0.62);backdrop-filter:blur(20px) saturate(180%);-webkit-backdrop-filter:blur(20px) saturate(180%);border:1.5px solid rgba(255,255,255,0.85);border-radius:24px;box-shadow:0 8px 32px rgba(120,80,220,0.10),0 2px 8px rgba(80,120,255,0.07);padding:22px 24px;}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:11px 22px;border-radius:14px;border:none;background:linear-gradient(135deg,#a78bfa,#818cf8);box-shadow:0 6px 20px rgba(167,139,250,0.4);color:white;font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;font-size:14px;cursor:pointer;text-decoration:none;}
+.btn-ghost{background:rgba(255,255,255,0.6);color:#7c3aed;box-shadow:none;border:1.5px solid rgba(167,139,250,0.4);}
+.btn-danger{background:rgba(239,68,68,0.1);color:#dc2626;box-shadow:none;border:1.5px solid rgba(239,68,68,0.25);padding:7px 14px;font-size:12px;}
+.field-label{font-size:11px;font-weight:700;color:#6b7280;margin-bottom:6px;letter-spacing:0.05em;text-transform:uppercase;}
+.glass-field{background:rgba(255,255,255,0.72);border:1.5px solid rgba(200,190,240,0.45);border-radius:14px;padding:12px 14px;font-size:14px;font-family:'DM Sans',sans-serif;color:#1e1b4b;width:100%;outline:none;}
+.glass-field:focus{border-color:rgba(167,139,250,0.7);box-shadow:0 0 0 3px rgba(167,139,250,0.15);}
+.glass-field[readonly]{background:rgba(241,245,249,0.6);color:#64748b;}
+.muted{font-size:13px;color:#94a3b8;}
+.chip{display:inline-block;padding:3px 10px;border-radius:99px;font-size:11px;font-weight:600;background:rgba(167,139,250,0.14);color:#5b21b6;margin:2px 4px 2px 0;}
+.chip-ok{background:rgba(52,211,153,0.15);color:#047857;}
+.chip-bad{background:rgba(248,113,113,0.15);color:#b91c1c;}
+.list{display:flex;flex-direction:column;gap:12px;}
+.row{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:14px 16px;border-radius:16px;background:rgba(255,255,255,0.5);border:1.5px solid rgba(200,190,240,0.3);}
+.row-main{flex:1;min-width:180px;}
+.row-title{font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;font-size:15px;}
+table{width:100%;border-collapse:collapse;font-size:13px;}
+th{text-align:left;font-size:11px;font-weight:700;color:#6b7280;text-transform:uppercase;letter-spacing:0.05em;padding:8px 10px;border-bottom:1.5px solid rgba(200,190,240,0.4);}
+td{padding:10px;border-bottom:1px solid rgba(200,190,240,0.25);}
+.table-wrap{overflow-x:auto;}

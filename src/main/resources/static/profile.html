@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>MediMate — Profile</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="rainbow-bar"></div>
+<div class="page" style="max-width:640px;">
+  <div id="app-nav"></div>
+
+  <div class="page-head">
+    <div>
+      <div class="page-title">Profile</div>
+      <div class="page-sub" id="member-since">Loading…</div>
+    </div>
+    <button class="btn btn-ghost" onclick="logout()">Log out</button>
+  </div>
+
+  <div class="glass-card" style="display:flex;flex-direction:column;gap:16px;">
+    <div id="msg" class="muted" style="display:none;"></div>
+    <div><div class="field-label">Name</div><input class="glass-field" id="p-name" type="text"></div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+      <div><div class="field-label">Age</div><input class="glass-field" id="p-age" type="number" min="1" max="120"></div>
+      <div><div class="field-label">Phone</div><input class="glass-field" id="p-phone" type="tel" maxlength="15"></div>
+    </div>
+    <div><div class="field-label">Email</div><input class="glass-field" id="p-email" type="email" readonly placeholder="Not set"></div>
+    <div><div class="field-label">Push notifications</div><div id="p-fcm" class="muted">--</div></div>
+    <div><button class="btn" id="save-btn" onclick="saveProfile()">Save changes</button></div>
+  </div>
+</div>
+
+<script src="js/auth.js"></script>
+<script src="js/firebase.js"></script>
+<script src="js/nav.js"></script>
+<script>
+requireAuth();
+
+function showMsg(text, ok) {
+  const el = document.getElementById('msg');
+  el.style.display = 'block';
+  el.style.color = ok ? '#047857' : '#dc2626';
+  el.textContent = text;
+}
+
+async function loadProfile() {
+  const res = await apiFetch('/api/users/profile');
+  if (!res.success) { showMsg('⚠ ' + (res.message || 'Could not load profile'), false); return; }
+  const p = res.data;
+  document.getElementById('p-name').value = p.name || '';
+  document.getElementById('p-age').value = p.age ?? '';
+  document.getElementById('p-phone').value = p.phone || '';
+  document.getElementById('p-email').value = p.email || '';
+  document.getElementById('p-fcm').textContent = p.fcmConnected ? '✓ Connected on a device' : 'Not set up yet';
+  document.getElementById('member-since').textContent =
+    p.createdAt ? 'Member since ' + new Date(p.createdAt).toLocaleDateString() : '';
+}
+
+async function saveProfile() {
+  const name = document.getElementById('p-name').value.trim();
+  if (!name) { showMsg('Name cannot be empty.', false); return; }
+  const btn = document.getElementById('save-btn');
+  btn.disabled = true;
+  const res = await apiFetch('/api/users/profile', {
+    method: 'PUT',
+    body: JSON.stringify({
+      name,
+      age: document.getElementById('p-age').value.trim(),
+      phone: document.getElementById('p-phone').value.trim()
+    })
+  });
+  btn.disabled = false;
+  if (res.success) {
+    // Name-only logins get a new token on rename; log in with the new name next time
+    if (res.data && res.data.token) setToken(res.data.token);
+    localStorage.setItem('medimate_user', JSON.stringify({ ...getUser(), name }));
+    showMsg('Profile saved.', true);
+  } else {
+    showMsg('⚠ ' + (res.message || 'Save failed'), false);
+  }
+}
+
+loadProfile();
+</script>
+</body>
+</html>
